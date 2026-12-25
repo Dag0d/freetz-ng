@@ -1,0 +1,11 @@
+#!/bin/sh
+# Started by inotifyd when PhoneBlock writes its configuration: saves /tmp/flash
+# to the flash. Wait a moment, so that a simultaneous save in the Freetz web
+# interface finishes first and several writes by PhoneBlock become one.
+lock=/var/run/phoneblock/save-config.pending
+[ -e $lock ] && exit 0
+: > $lock
+sleep 15
+while [ -e /tmp/.save.tmp ]; do sleep 1; done
+rm -f $lock
+modsave flash >/dev/null 2>&1

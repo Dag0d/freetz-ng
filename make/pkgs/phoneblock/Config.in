@@ -1,0 +1,33 @@
+config FREETZ_PACKAGE_PHONEBLOCK
+	bool "PhoneBlock 2.0.3-rc4"
+	default n
+	select FREETZ_LIB_libcurl
+	select FREETZ_LIB_libcurl_WITH_SSL
+	select FREETZ_LIB_libcurl_WITH_CA_BUNDLE
+	select FREETZ_LIB_libssl
+	select FREETZ_LIB_libcrypto
+	select FREETZ_LIB_libcjson
+	select FREETZ_LIB_libsrtp2
+	select FREETZ_LIB_libmicrohttpd
+	select FREETZ_PACKAGE_CA_BUNDLE
+	select FREETZ_PACKAGE_TINYPROXY
+	select FREETZ_PACKAGE_TINYPROXY_WITH_FILTER
+	select FREETZ_BUSYBOX_UNSHARE
+	select FREETZ_BUSYBOX_NSENTER
+	select FREETZ_BUSYBOX_START_STOP_DAEMON
+	select FREETZ_BUSYBOX_TCPSVD
+	select FREETZ_BUSYBOX_NC
+	select FREETZ_BUSYBOX_INOTIFYD
+	help
+		PhoneBlock answers spam calls on the FRITZ!Box itself. It
+		registers with the box as an IP phone and checks callers
+		against the community blocklist of phoneblock.net.
+
+		PhoneBlock runs in its own network namespace with a
+		link-local address on the bridge "lan", so voipd accepts it
+		as a home network phone while "registration from the
+		internet" stays off. No LAN address, DHCP or NAT is needed.
+		Internet access goes through tinyproxy, the web interface
+		is forwarded to port 82 of the box for allowed networks only.
+
+		https://phoneblock.net/
